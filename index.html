@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Majeed's Little Universe ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #0c0d0b;
+      --olive: #556045;
+      --olive-light: #7c8966;
+      --cream: #f4eee1;
+      --beige: #d5c7ad;
+      --dark-brown: #2a241d;
+      --card-bg: rgba(26, 28, 23, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--cream);
+      font-family: 'Poppins', 'Cairo', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Animated Stars Canvas */
+    #stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Spinning Vinyl Spotify Widget (Bottom Right) */
+    .vinyl-widget {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .vinyl-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 18, 14, 0.92);
+      border: 1px solid var(--olive-light);
+      color: var(--cream);
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .vinyl-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--beige);
+    }
+
+    .vinyl-disc {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #1DB954 0 8px, #0c0d0b 9px 11px, #1d1f1a 12px 15px, #0c0d0b 16px 19px, #252821 20px 23px, #0c0d0b 24px 100%);
+      border: 2px solid rgba(244, 238, 225, 0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinyl 4.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-widget.playing .vinyl-disc {
+      animation-play-state: running;
+      box-shadow: 0 0 18px rgba(29, 185, 84, 0.35);
+    }
+
+    .vinyl-label {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #1DB954;
+      color: #0c0d0b;
+      font-size: 8px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .vinyl-meta {
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .vinyl-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .vinyl-sub {
+      font-size: 0.68rem;
+      color: var(--beige);
+    }
+
+    .spotify-drawer {
+      width: 300px;
+      max-width: calc(100vw - 36px);
+      background: rgba(16, 18, 14, 0.96);
+      border: 1px solid var(--olive);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+      display: none;
+    }
+
+    .spotify-drawer.open {
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 80px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--beige);
+      font-size: 0.95rem;
+      margin-bottom: 42px;
+    }
+
+    /* Fade-in on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 1. Welcome Screen */
+    .hero {
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(85, 96, 69, 0.25), transparent 65%);
+    }
+
+    .portrait-frame {
+      width: 220px;
+      height: 280px;
+      margin: 0 auto 28px;
+      padding: 10px 10px 30px;
+      background: var(--cream);
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      transform: rotate(-2deg);
+      transition: transform 0.4s ease;
+    }
+
+    .portrait-frame:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .portrait-caption {
+      font-family: 'Caveat', cursive;
+      color: var(--dark-brown);
+      font-size: 1.25rem;
+      margin-top: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      margin-bottom: 12px;
+    }
+
+    .typing-text {
+      color: var(--beige);
+      font-style: italic;
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto 30px;
+      min-height: 54px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 13px 30px;
+      background: var(--olive);
+      color: var(--cream);
+      text-decoration: none;
+      border-radius: 30px;
+      border: 1px solid var(--olive-light);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(85, 96, 69, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--olive-light);
+      transform: translateY(-2px);
+    }
+
+    /* 2. His Little World */
+    .traits-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .trait-pill {
+      padding: 7px 18px;
+      border-radius: 20px;
+      background: rgba(85, 96, 69, 0.25);
+      border: 1px solid var(--olive);
+      color: var(--cream);
+      font-size: 0.9rem;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(124, 137, 102, 0.35);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--olive-light);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--beige);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--cream);
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+
+    /* 3. Our Little Memories (Polaroid Scrapbook) */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+      direction: rtl;
+    }
+
+    .polaroid {
+      background: var(--cream);
+      color: var(--dark-brown);
+      padding: 22px 20px 28px;
+      border-radius: 4px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+      font-family: 'Cairo', sans-serif;
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.03); }
+
+    .polaroid h3 {
+      font-family: 'Cairo', sans-serif;
+      color: var(--olive);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .polaroid p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    /* 4. That Night (Fireworks Scene) */
+    .fireworks-box {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--olive);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      margin-bottom: 26px;
+    }
+
+    .fireworks-box img {
+      width: 100%;
+      display: block;
+    }
+
+    .night-quote {
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      background: rgba(42, 36, 29, 0.7);
+      border-right: 4px solid var(--olive-light);
+      padding: 20px 26px;
+      border-radius: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .night-quote span {
+      display: block;
+      color: var(--beige);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* 5. A World Waiting for You */
+    .dreams-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      direction: rtl;
+      text-align: center;
+    }
+
+    .dream-item {
+      padding: 24px 18px;
+      background: linear-gradient(145deg, rgba(85, 96, 69, 0.22), rgba(20, 22, 18, 0.8));
+      border: 1px solid rgba(213, 199, 173, 0.25);
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .dream-item .icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* 6. One Last Note (Handwritten Paper) */
+    .letter-paper {
+      background: #f5eee0;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(85, 96, 69, 0.14) 32px
+      );
+      color: #2b241c;
+      padding: 46px 34px;
+      border-radius: 6px;
+      max-width: 780px;
+      width: 100%;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2;
+      font-size: 1.05rem;
+      position: relative;
+      border: 1px solid #d9ccb4;
+    }
+
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 18px;
+      background: rgba(85, 96, 69, 0.35);
+      border-radius: 0 0 6px 6px;
+    }
+
+    .letter-title {
+      font-family: 'Playfair Display', serif;
+      direction: ltr;
+      text-align: center;
+      color: #3f4a32;
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .letter-to {
+      font-family: 'Caveat', cursive;
+      direction: ltr;
+      text-align: center;
+      color: #556045;
+      font-size: 1.55rem;
+      margin-bottom: 24px;
+    }
+
+    .letter-paper p {
+      margin-bottom: 16px;
+    }
+
+    .en-line {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #3a442d;
+      font-weight: 500;
+    }
+
+    .signature {
+      margin-top: 28px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: #3f4a32;
+    }
+
+    /* Cake Ending Image with Candle Glow */
+    .cake-container {
+      margin-top: 42px;
+      text-align: center;
+    }
+
+    .cake-frame {
+      display: inline-block;
+      padding: 12px;
+      background: var(--cream);
+      border-radius: 10px;
+      box-shadow: 0 0 40px rgba(255, 204, 102, 0.25);
+      max-width: 520px;
+      width: 100%;
+      animation: candleGlow 3s infinite alternate ease-in-out;
+    }
+
+    .cake-frame img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+    }
+
+    @keyframes candleGlow {
+      from { box-shadow: 0 0 25px rgba(244, 201, 118, 0.2); }
+      to   { box-shadow: 0 0 55px rgba(244, 201, 118, 0.5); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 120px;
+      color: var(--beige);
+      font-size: 0.9rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    @media (max-width: 600px) {
+      .letter-paper {
+        padding: 32px 20px;
+        font-size: 0.98rem;
+      }
+      .section-title {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Stars Background -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Spinning Vinyl Spotify Widget (Bottom Right) -->
+  <div class="vinyl-widget" id="vinylWidget">
+    <div class="spotify-drawer" id="spotifyDrawer">
+      <iframe style="border-radius:10px"
+        src="https://open.spotify.com/embed/track/2QjOHCTQ1Jl3zawyYOpxh6?utm_source=generator&theme=0"
+        width="100%" height="80" frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <button class="vinyl-btn" type="button" onclick="handleVinylClick()">
+      <span class="vinyl-disc"><span class="vinyl-label">♪</span></span>
+      <span class="vinyl-meta">
+        <div class="vinyl-title" id="vinylStatus">Sweater Weather</div>
+        <div class="vinyl-sub">Tap to spin / Spotify</div>
+      </span>
+    </button>
+  </div>
+
+  <audio id="outroAudio" preload="none"></audio>
+
+  <!-- 1. Welcome Screen -->
+  <section class="hero" id="welcome">
+    <div class="container">
+      <div class="portrait-frame">
+        <img src="https://i.postimg.cc/wRmhST92/1798818740138.jpg" alt="Majeed Anime Portrait" />
+        <div class="portrait-caption">Majeed ♡</div>
+      </div>
+      <h1>Majeed's Little Universe ♡</h1>
+      <p class="typing-text" id="typingQuote"></p>
+      <a href="#world" class="btn-primary">Enter Your Little Universe ✨</a>
+    </div>
+  </section>
+
+  <!-- 2. His Little World -->
+  <section id="world">
+    <div class="container reveal">
+      <h2 class="section-title">His Little World</h2>
+      <p class="section-subtitle">A collection of the little things that make you, you.</p>
+
+      <div class="traits-grid">
+        <span class="trait-pill">هادي ومرح</span>
+        <span class="trait-pill">دمه خفيف</span>
+        <span class="trait-pill">طموح وجاد</span>
+        <span class="trait-pill">حساس بطريقته</span>
+        <span class="trait-pill">كريم</span>
+        <span class="trait-pill">كتكوت وطموح ♡</span>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>🎮 Gaming</h3>
+          <p>بيلعب أي لعبة تقريباً، وعالمه دايماً مليان تحديات ومغامرات.</p>
+        </div>
+        <div class="card">
+          <h3>⚽ Football</h3>
+          <p>بيحب كرة القدم وبيتفرج على المباريات بحماس وشغف.</p>
+        </div>
+        <div class="card">
+          <h3>🎬 Anime & Movies</h3>
+          <p>كان بيتابع الأنمي زمان، وبيحب الأفلام والمسلسلات، وفيلمه المفضل <em>Fifty Shades of Grey</em>.</p>
+        </div>
+        <div class="card">
+          <h3>🎧 Music</h3>
+          <p>عشقه للموسيقى، وخصوصاً <strong>NF</strong> و<strong>The Neighbourhood</strong>، وأغنيته المفضلة <em>Sweater Weather</em>.</p>
+        </div>
+        <div class="card">
+          <h3>🥩 Favorite Food</h3>
+          <p>ما في أحلى من الـ <strong>Grilled Meat & Smashed Potatoes</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Little Memories -->
+  <section id="memories">
+    <div class="container reveal">
+      <h2 class="section-title">Our Little Memories</h2>
+      <p class="section-subtitle">Little snapshots from our story since 2022.</p>
+
+      <div class="memories-grid">
+        <div class="polaroid">
+          <h3>📅 البداية (2022)</h3>
+          <p>اتعرفنا بالصدفة بعد عيد ميلادي بأسبوع، ومن يومها بدأت حكاية ما كنت متوقعة أبداً إنها تستمر لحد الآن.</p>
+        </div>
+        <div class="polaroid">
+          <h3>🍓 سطوح صيدلة</h3>
+          <p>مكاننا السري زمان، قعدات الصباح، عصير الفراولة، وكل التفاصيل الصغيرة اللي بقت جزء من ذكرياتنا الحلوة.</p>
+        </div>
+        <div class="polaroid">
+          <h3>💫 الأسماء الخاصة</h3>
+          <p>رغم الافتراق، رجعت الأيام جمعتنا من جديد... بين <strong>Stellina</strong> و <strong>يا عواليق 🤣❤️</strong> دايماً في عفوية وضحك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. That Night -->
+  <section id="that-night">
+    <div class="container reveal">
+      <h2 class="section-title">That Night</h2>
+      <p class="section-subtitle">Under a quiet sky filled with fireworks.</p>
+
+      <div class="fireworks-box">
+        <img src="https://i.postimg.cc/bStQKNqZ/1798818755775.jpg" alt="Under the Fireworks" />
+      </div>
+
+      <div class="night-quote">
+        في يوم كنت فيه زعلانة وبواجه مشاكل الدنيا، كل شي هدي لحظة ما حضنتني وقلت لي:
+        <span>«مستحيل أسيبك»</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. A World Waiting for You -->
+  <section id="dreams">
+    <div class="container reveal">
+      <h2 class="section-title">A World Waiting for You</h2>
+      <p class="section-subtitle">For all the big dreams ahead of you this year.</p>
+
+      <div class="dreams-list">
+        <div class="dream-item">
+          <span class="icon">🧭</span>
+          <strong>Independent</strong>
+          <p>تعتمد على نفسك وتصنع طريقك الخاص.</p>
+        </div>
+        <div class="dream-item">
+          <span class="icon">✈️</span>
+          <strong>See the World</strong>
+          <p>تسافر وتشوف العالم كله وتعيش تجارب جديدة.</p>
+        </div>
+        <div class="dream-item">
+          <span class="icon">🌟</span>
+          <strong>Achieve It All</strong>
+          <p>تحقق كل أهدافك وطموحاتك الكبيرة.</p>
+        </div>
+        <div class="dream-item">
+          <span class="icon">🏡</span>
+          <strong>Your Dream Life</strong>
+          <p>تبني الحياة اللي بتتمناها وتكون فخور بيها.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. One Last Note -->
+  <section id="letter">
+    <div class="container reveal" style="display:flex; flex-direction:column; align-items:center;">
+      <div class="letter-paper">
+        <div class="letter-title">Our Little Story ♡</div>
+        <div class="letter-to">To my favorite human, Majeed.</div>
+
+        <p>تعرفنا بالصدفة، وعمري ما كنت متوقعة إنك تصمد معاي لحد اللحظة دي. 🤣</p>
+        <p>أصلو أنا يدي فيها صابون، ما بعرف أتمسك بإنسان خالص!</p>
+        <p>لكن إنت كنت إنسان غريب بطريقة حلوة، حركت فضولي وخلّيتني عايزة أعرف عنك أكتر. تصرفاتك ما كانت متوقعة نهائي، حرفياً كل دقيقتين كنت بتصدم. وكنت بقول في سري: يا ربي، هل أنا فايتني كتير في العالم ده؟ 😂</p>
+        <p>ولما أتذكر مكاننا السري زمان، سطوح صيدلة، قعدات الصباح، عصير الفراولة، وكل التفاصيل الصغيرة البقت جزء من حكايتنا... ببتسم من غير ما أحس.</p>
+        <p>كل تفصيلة كانت حلوة بطريقتها، وحتى بعد ما افترقنا، ورجعت الأيام جمعتنا من جديد، كانت اللحظات الحلوة بتزيد، والذكريات البتستاهل نحتفظ بيها بتكتر أكتر وأكتر.</p>
+        <p>اتعرفت عليك بعد عيد ميلادي بأسبوع في 2022، وها نحن هنا، ولسه مكملين. <span class="en-line">Through the bitter and the sweet, through all the unexpected turns.</span></p>
+        <p>حقيقي ممتنة شديد إنك في حياتي. يمكن ما بتعرف حجم الأثر العملتو فيني، لكن حرفياً أثرك عليّ كان زي أثر الفراشة. حاجة صغيرة ممكن تغيّر حاجات كتيرة من غير ما تحس.</p>
+        <p>وبرغم إني مرات بقِل أدبي، وما بسمع الكلام، وبعمل فيها ما فارقة معاي، لكن الحقيقة إني اتغيرت واتعلمت، وبقيت بسمع الكلام وبفهم أكتر. 🤣</p>
+        <p>وعايزة أقول ليك حاجة...</p>
+        <p class="en-line">I'm genuinely proud of the person you are and the person you're becoming.</p>
+        <p>عارفة إنك عندك أحلام كبيرة، وإنك دايماً بتفكر في بكرة وبتحاول تبني لنفسك حياة تكون فخور بيها. وبتمنى السنة دي تكون خطوة جديدة تقربك من كل الحاجات البتتمناها.</p>
+        <p>أتمنى تسافر، وتشوف العالم كله، وتعيش تجارب كتيرة، وتوصل لكل مكان نفسك تصل ليه.</p>
+        <p class="en-line">And whenever life gets difficult, I hope you never forget how capable you are, how much potential you have, and how deserving you are of all the beautiful things waiting for you.</p>
+        <p>الكلام الجوا راسي كتير، لكن مهما حاولت أكتب، بحس الكلمات ما بتقدر توصل كل الحاصل جواي.</p>
+        <p class="en-line">So, I'll keep it simple...</p>
+        <p class="en-line">Thank you for being part of my story. Thank you for the memories, the laughter, the little moments, and even the unexpected ones.</p>
+        <p class="en-line">Happy Birthday, Majeed.<br>May life be gentle with you, may your dreams find their way to you, and may you always have reasons to smile.</p>
+        <p class="en-line">And hopefully...</p>
+        <p>نفضل لاصقات كده في بعض لحدي ما نموت. 🤣❤️</p>
+
+        <div class="signature">
+          Still loving you, ya 3awaleeg.<br />
+          Your Stellina ♡
+        </div>
+      </div>
+
+      <div class="cake-container">
+        <div class="cake-frame">
+          <img src="https://i.postimg.cc/fS9x6TMv/1798818759872.jpg" alt="Make a wish Majeed" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with love, from your Stellina. ♡
+  </footer>
+
+  <script>
+    // Typing animation on Welcome Screen
+    const quoteText = "Some people come into our lives by chance, and somehow become part of every beautiful memory.";
+    let i = 0;
+    const typingEl = document.getElementById("typingQuote");
+    function typeWriter() {
+      if (i < quoteText.length) {
+        typingEl.innerHTML += quoteText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 42);
+      }
+    }
+    window.addEventListener("load", typeWriter);
+
+    // Vinyl Widget + Outro Start Logic
+    const START_AT_SEC = 205;
+    const vinylWidget = document.getElementById("vinylWidget");
+    const drawer = document.getElementById("spotifyDrawer");
+    const statusEl = document.getElementById("vinylStatus");
+    const audioEl = document.getElementById("outroAudio");
+
+    function handleVinylClick() {
+      const hasDirectAudio = Boolean(audioEl.src);
+      if (hasDirectAudio) {
+        if (audioEl.paused) {
+          if (audioEl.currentTime < START_AT_SEC) {
+            audioEl.currentTime = START_AT_SEC;
+          }
+          audioEl.play();
+          vinylWidget.classList.add("playing");
+          statusEl.textContent = "Playing Outro ♪";
+        } else {
+          audioEl.pause();
+          vinylWidget.classList.remove("playing");
+          statusEl.textContent = "Paused";
+        }
+      } else {
+        drawer.classList.toggle("open");
+        vinylWidget.classList.toggle("playing", drawer.classList.contains("open"));
+        statusEl.textContent = drawer.classList.contains("open") ? "Spotify Open ♪" : "Sweater Weather";
+      }
+    }
+
+    audioEl.addEventListener("ended", () => {
+      audioEl.currentTime = START_AT_SEC;
+      audioEl.play();
+    });
+
+    // Scroll Reveal Animation
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Floating Stars Canvas
+    const canvas = document.getElementById("stars-canvas");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244, 238, 225, ${s.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    drawStars();
+  </script>
+</body>
+</html>
