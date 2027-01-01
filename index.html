@@ -15,7 +15,7 @@
       --cream: #f4eee1;
       --beige: #d5c7ad;
       --dark-brown: #2a241d;
-      --card-bg: rgba(26, 28, 23, 0.85);
+      --card-bg: rgba(26, 28, 23, 0.88);
     }
 
     * {
@@ -25,37 +25,34 @@
       scroll-behavior: smooth;
     }
 
-    body {
+    html, body {
       background-color: var(--bg-black);
       color: var(--cream);
       font-family: 'Poppins', 'Cairo', sans-serif;
       overflow-x: hidden;
       line-height: 1.7;
+      min-height: 100%;
     }
 
-    /* Animated Stars Canvas */
     #stars-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
       pointer-events: none;
     }
 
-    /* Subtle Fading Background Lyrics Layer */
     #bg-lyrics-layer {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       pointer-events: none;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       text-align: center;
-      overflow: hidden;
     }
 
     .bg-lyric-line {
@@ -66,25 +63,22 @@
       color: rgba(244, 238, 225, 0.14);
       max-width: 820px;
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 1.8s ease, transform 2.2s ease;
+      transition: opacity 1.6s ease;
       user-select: none;
     }
 
     .bg-lyric-line.visible {
       opacity: 1;
-      transform: translateY(0);
     }
 
-    /* Sections */
     section {
-      min-height: 100vh;
-      padding: 80px 20px;
+      position: relative;
+      z-index: 2;
+      padding: 72px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .container {
@@ -100,62 +94,47 @@
 
     .section-title {
       text-align: center;
-      font-size: 2.3rem;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
     }
 
     .section-subtitle {
       text-align: center;
       color: var(--beige);
       font-size: 0.95rem;
-      margin-bottom: 42px;
+      margin-bottom: 36px;
     }
 
-    /* Fade-in on Scroll */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 1. Welcome Screen (Text Only) */
     .hero {
+      min-height: 75vh;
       text-align: center;
       background: radial-gradient(circle at top, rgba(85, 96, 69, 0.25), transparent 65%);
     }
 
     .hero h1 {
-      font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-      margin-bottom: 16px;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      margin-bottom: 14px;
     }
 
     .typing-text {
       color: var(--beige);
       font-style: italic;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       max-width: 650px;
-      margin: 0 auto 32px;
-      min-height: 54px;
+      margin: 0 auto 28px;
+      min-height: 48px;
     }
 
     .btn-primary {
       display: inline-block;
-      padding: 13px 30px;
+      padding: 12px 28px;
       background: var(--olive);
       color: var(--cream);
       text-decoration: none;
       border-radius: 30px;
       border: 1px solid var(--olive-light);
       font-size: 0.95rem;
-      letter-spacing: 0.5px;
-      transition: all 0.3s ease;
-      box-shadow: 0 8px 25px rgba(85, 96, 69, 0.35);
+      transition: all 0.25s ease;
     }
 
     .btn-primary:hover {
@@ -163,51 +142,41 @@
       transform: translateY(-2px);
     }
 
-    /* Compact Spotify Box Section */
-    .vinyl-page {
-      min-height: auto;
-      padding: 56px 20px;
+    .spotify-section {
+      padding: 40px 20px;
       text-align: center;
-      background: radial-gradient(circle at center, rgba(85, 96, 69, 0.16), transparent 70%);
     }
 
-    .vinyl-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .sc-frame-wrap {
+    .spotify-box {
       width: 100%;
       max-width: 320px;
+      margin: 16px auto;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(124, 137, 102, 0.4);
+      border: 1px solid rgba(124, 137, 102, 0.45);
       background: var(--card-bg);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
-    .sc-frame-wrap iframe {
+    .spotify-box iframe {
       display: block;
       width: 100%;
       height: 152px;
       border: 0;
     }
 
-    /* 2. His Little World */
     .traits-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .trait-pill {
       padding: 7px 18px;
       border-radius: 20px;
-      background: rgba(85, 96, 69, 0.25);
+      background: rgba(85, 96, 69, 0.28);
       border: 1px solid var(--olive);
       color: var(--cream);
       font-size: 0.9rem;
@@ -217,24 +186,18 @@
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid rgba(124, 137, 102, 0.35);
       border-radius: 14px;
-      padding: 22px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--olive-light);
+      padding: 20px;
     }
 
     .card h3 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--beige);
       margin-bottom: 8px;
     }
@@ -246,14 +209,13 @@
       direction: rtl;
     }
 
-    /* 4. That Night (Fireworks Scene) */
     .fireworks-box {
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--olive);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .fireworks-box img {
@@ -265,7 +227,7 @@
       text-align: center;
       font-family: 'Cairo', sans-serif;
       direction: rtl;
-      background: rgba(42, 36, 29, 0.7);
+      background: rgba(42, 36, 29, 0.78);
       border-right: 4px solid var(--olive-light);
       padding: 20px 26px;
       border-radius: 10px;
@@ -281,7 +243,6 @@
       margin-top: 8px;
     }
 
-    /* 5. A World Waiting for You */
     .dreams-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -291,8 +252,8 @@
     }
 
     .dream-item {
-      padding: 24px 18px;
-      background: linear-gradient(145deg, rgba(85, 96, 69, 0.22), rgba(20, 22, 18, 0.8));
+      padding: 22px 18px;
+      background: linear-gradient(145deg, rgba(85, 96, 69, 0.25), rgba(20, 22, 18, 0.86));
       border: 1px solid rgba(213, 199, 173, 0.25);
       border-radius: 14px;
       font-family: 'Cairo', sans-serif;
@@ -304,7 +265,6 @@
       display: block;
     }
 
-    /* 6. One Last Note (Handwritten Paper) */
     .letter-paper {
       background: #f5eee0;
       background-image: repeating-linear-gradient(
@@ -313,7 +273,7 @@
         rgba(85, 96, 69, 0.14) 32px
       );
       color: #2b241c;
-      padding: 46px 34px;
+      padding: 44px 32px;
       border-radius: 6px;
       max-width: 780px;
       width: 100%;
@@ -379,9 +339,8 @@
       color: #3f4a32;
     }
 
-    /* Cake Ending Image with Candle Glow */
     .cake-container {
-      margin-top: 42px;
+      margin-top: 38px;
       text-align: center;
     }
 
@@ -390,10 +349,8 @@
       padding: 12px;
       background: var(--cream);
       border-radius: 10px;
-      box-shadow: 0 0 40px rgba(255, 204, 102, 0.25);
       max-width: 520px;
       width: 100%;
-      animation: candleGlow 3s infinite alternate ease-in-out;
     }
 
     .cake-frame img {
@@ -402,56 +359,40 @@
       display: block;
     }
 
-    @keyframes candleGlow {
-      from { box-shadow: 0 0 25px rgba(244, 201, 118, 0.2); }
-      to   { box-shadow: 0 0 55px rgba(244, 201, 118, 0.5); }
-    }
-
     footer {
+      position: relative;
+      z-index: 2;
       text-align: center;
-      padding: 40px 20px 80px;
+      padding: 36px 20px 72px;
       color: var(--beige);
       font-size: 0.9rem;
       font-family: 'Playfair Display', serif;
       font-style: italic;
     }
-
-    @media (max-width: 600px) {
-      .letter-paper {
-        padding: 32px 20px;
-        font-size: 0.98rem;
-      }
-      .section-title {
-        font-size: 1.85rem;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!-- Animated Stars Background -->
   <canvas id="stars-canvas"></canvas>
 
-  <!-- Fading Background Words Layer -->
   <div id="bg-lyrics-layer" aria-hidden="true">
     <div class="bg-lyric-line" id="bgLyricLine"></div>
   </div>
 
-  <!-- 1. Welcome Screen (Text Only) -->
+  <!-- 1. Welcome (Text Only) -->
   <section class="hero" id="welcome">
     <div class="container">
       <h1>Majeed's Little Universe ♡</h1>
       <p class="typing-text" id="typingQuote"></p>
-      <a href="#vinyl-section" class="btn-primary">Enter Your Little Universe ✨</a>
+      <a href="#spotify-section" class="btn-primary">Enter Your Little Universe ✨</a>
     </div>
   </section>
 
-  <!-- 1.5 Compact Spotify Box -->
-  <section class="vinyl-page" id="vinyl-section">
-    <div class="container reveal vinyl-stage">
+  <!-- 2. Compact Spotify Card -->
+  <section class="spotify-section" id="spotify-section">
+    <div class="container">
       <h2 class="section-title">Those Eyes — New West</h2>
-
-      <div class="sc-frame-wrap">
+      <div class="spotify-box">
         <iframe
           style="border-radius:12px"
           src="https://open.spotify.com/embed/track/50x1Ic8CaXkYNvjmxe3WXy?utm_source=generator&theme=0"
@@ -459,7 +400,6 @@
           loading="lazy">
         </iframe>
       </div>
-
       <a
         href="https://open.spotify.com/track/50x1Ic8CaXkYNvjmxe3WXy?si=EV4JmWXGQJSU04soWTJFeA&utm_source=copy-link"
         target="_blank"
@@ -470,9 +410,9 @@
     </div>
   </section>
 
-  <!-- 2. His Little World -->
+  <!-- 3. His Little World -->
   <section id="world">
-    <div class="container reveal">
+    <div class="container">
       <h2 class="section-title">His Little World</h2>
       <p class="section-subtitle">A collection of the little things that make you, you.</p>
 
@@ -512,7 +452,7 @@
 
   <!-- 4. That Night -->
   <section id="that-night">
-    <div class="container reveal">
+    <div class="container">
       <h2 class="section-title">That Night</h2>
       <p class="section-subtitle">Under a quiet sky filled with fireworks.</p>
 
@@ -529,7 +469,7 @@
 
   <!-- 5. A World Waiting for You -->
   <section id="dreams">
-    <div class="container reveal">
+    <div class="container">
       <h2 class="section-title">A World Waiting for You</h2>
       <p class="section-subtitle">For all the big dreams ahead of you this year.</p>
 
@@ -560,7 +500,7 @@
 
   <!-- 6. One Last Note -->
   <section id="letter">
-    <div class="container reveal" style="display:flex; flex-direction:column; align-items:center;">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center;">
       <div class="letter-paper">
         <div class="letter-title">Our Little Story ♡</div>
         <div class="letter-to">To my favorite human, Majeed.</div>
@@ -599,25 +539,22 @@
     </div>
   </section>
 
-  <footer>
-    Made with love, from your Stellina. ♡
-  </footer>
+  <footer>Made with love, from your Stellina. ♡</footer>
 
   <script>
-    // Typing animation on Welcome Screen
     const quoteText = "Some people come into our lives by chance, and somehow become part of every beautiful memory.";
     let i = 0;
     const typingEl = document.getElementById("typingQuote");
     function typeWriter() {
+      if (!typingEl) return;
       if (i < quoteText.length) {
-        typingEl.innerHTML += quoteText.charAt(i);
+        typingEl.textContent += quoteText.charAt(i);
         i++;
-        setTimeout(typeWriter, 42);
+        setTimeout(typeWriter, 40);
       }
     }
-    window.addEventListener("load", typeWriter);
+    window.addEventListener("DOMContentLoaded", typeWriter);
 
-    // Subtle fading lines in background (short mood snippets)
     const ambientLines = [
       "those eyes...",
       "small things that remind me...",
@@ -625,126 +562,99 @@
     ];
     const bgLyricEl = document.getElementById("bgLyricLine");
     let lineIdx = 0;
-
     function cycleBackgroundLine() {
+      if (!bgLyricEl) return;
       bgLyricEl.classList.remove("visible");
       setTimeout(() => {
         bgLyricEl.textContent = ambientLines[lineIdx % ambientLines.length];
         bgLyricEl.classList.add("visible");
         lineIdx++;
-      }, 1200);
+      }, 1000);
     }
-
     cycleBackgroundLine();
-    setInterval(cycleBackgroundLine, 6500);
+    setInterval(cycleBackgroundLine, 6000);
 
-    // Scroll Reveal Animation
-    const reveals = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
-
-    // Floating Stars + Shooting Stars Canvas
     const canvas = document.getElementById("stars-canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas ? canvas.getContext("2d") : null;
     let stars = [];
     let shootingStars = [];
-    let lastShootingStarTime = 0;
+    let lastShot = 0;
 
     function resizeCanvas() {
+      if (!canvas) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 110 }, () => ({
+      stars = Array.from({ length: 100 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
+        r: Math.random() * 1.5 + 0.4,
         alpha: Math.random(),
         speed: Math.random() * 0.015 + 0.005,
-        driftX: (Math.random() - 0.5) * 0.08,
-        driftY: (Math.random() - 0.5) * 0.08
+        dx: (Math.random() - 0.5) * 0.07,
+        dy: (Math.random() - 0.5) * 0.07
       }));
     }
 
-    function spawnShootingStar() {
-      const startX = Math.random() * canvas.width * 0.85;
-      const startY = Math.random() * canvas.height * 0.4;
+    function spawnShot() {
+      if (!canvas) return;
       const angle = (Math.random() * 18 + 24) * (Math.PI / 180);
       const speed = Math.random() * 5 + 6.5;
-
       shootingStars.push({
-        x: startX,
-        y: startY,
+        x: Math.random() * canvas.width * 0.85,
+        y: Math.random() * canvas.height * 0.35,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        len: Math.random() * 75 + 65,
-        alpha: 1,
-        decay: Math.random() * 0.016 + 0.014
+        len: Math.random() * 70 + 60,
+        alpha: 1
       });
     }
 
-    function drawStars(timestamp) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function loop(ts) {
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      stars.forEach(s => {
-        s.x += s.driftX;
-        s.y += s.driftY;
-        if (s.x < 0) s.x = canvas.width;
-        if (s.x > canvas.width) s.x = 0;
-        if (s.y < 0) s.y = canvas.height;
-        if (s.y > canvas.height) s.y = 0;
+        stars.forEach(s => {
+          s.x = (s.x + s.dx + canvas.width) % canvas.width;
+          s.y = (s.y + s.dy + canvas.height) % canvas.height;
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(244, 238, 225, ${s.alpha})`;
+          ctx.fill();
+        });
 
-        s.alpha += s.speed;
-        if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+        if (ts - lastShot > 3200 + Math.random() * 3200) {
+          spawnShot();
+          lastShot = ts;
+        }
 
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(244, 238, 225, ${s.alpha})`;
-        ctx.fill();
-      });
-
-      if (timestamp - lastShootingStarTime > 3200 + Math.random() * 3500) {
-        spawnShootingStar();
-        lastShootingStarTime = timestamp;
-      }
-
-      for (let idx = shootingStars.length - 1; idx >= 0; idx--) {
-        const st = shootingStars[idx];
-        const tailX = st.x - (st.vx / Math.hypot(st.vx, st.vy)) * st.len;
-        const tailY = st.y - (st.vy / Math.hypot(st.vx, st.vy)) * st.len;
-
-        const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(244, 238, 225, ${st.alpha})`);
-        grad.addColorStop(0.4, `rgba(213, 199, 173, ${st.alpha * 0.45})`);
-        grad.addColorStop(1, "rgba(244, 238, 225, 0)");
-
-        ctx.beginPath();
-        ctx.moveTo(st.x, st.y);
-        ctx.lineTo(tailX, tailY);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.8;
-        ctx.lineCap = "round";
-        ctx.stroke();
-
-        st.x += st.vx;
-        st.y += st.vy;
-        st.alpha -= st.decay;
-
-        if (st.alpha <= 0 || st.x > canvas.width + 120 || st.y > canvas.height + 120) {
-          shootingStars.splice(idx, 1);
+        for (let k = shootingStars.length - 1; k >= 0; k--) {
+          const st = shootingStars[k];
+          const mag = Math.hypot(st.vx, st.vy) || 1;
+          const tx = st.x - (st.vx / mag) * st.len;
+          const ty = st.y - (st.vy / mag) * st.len;
+          const grad = ctx.createLinearGradient(st.x, st.y, tx, ty);
+          grad.addColorStop(0, `rgba(244, 238, 225, ${st.alpha})`);
+          grad.addColorStop(1, "rgba(244, 238, 225, 0)");
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tx, ty);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+          st.x += st.vx;
+          st.y += st.vy;
+          st.alpha -= 0.016;
+          if (st.alpha <= 0) shootingStars.splice(k, 1);
         }
       }
-
-      requestAnimationFrame(drawStars);
+      requestAnimationFrame(loop);
     }
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    requestAnimationFrame(drawStars);
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
